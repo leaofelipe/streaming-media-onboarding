@@ -21,6 +21,7 @@ const imports = 'eslint(no-restricted-imports)'
 const globals = 'eslint(no-restricted-globals)'
 const properties = 'eslint(no-restricted-properties)'
 const jsx = 'react(react-in-jsx-scope)'
+const typeImports = 'typescript(consistent-type-imports)'
 
 const effectSources = {
   'use-effect': "import { useEffect } from 'react'\nexport const hook = useEffect\n",
@@ -31,6 +32,14 @@ const effectSources = {
   namespace: "import * as React from 'react'\nexport const hook = React.useEffect\n",
   default: "import R from 'react'\nexport const hook = R.useEffect\n",
   're-export': "export { useEffect } from 'react'\n"
+}
+
+const dynamicEffectSources = {
+  'dynamic-destructured':
+    "export async function load() {\n  const { useEffect } = await import('react')\n  return useEffect\n}\n",
+  'dynamic-member': "export const load = async () => (await import('react')).useLayoutEffect\n",
+  'dynamic-then':
+    "export const load = () => import('react').then(({ useInsertionEffect }) => useInsertionEffect)\n"
 }
 
 const storageSources = [
@@ -75,6 +84,18 @@ const forbidden: Forbidden[] = [
     rule: imports,
     says: effects
   },
+  ...Object.entries(dynamicEffectSources).map(([name, source]) => ({
+    path: `src/app/${name}.ts`,
+    source,
+    rule: properties,
+    says: effects
+  })),
+  {
+    path: 'src/storage/dynamic-effect.ts',
+    source: dynamicEffectSources['dynamic-member'],
+    rule: properties,
+    says: effects
+  },
   ...storageSources.map(({ name, source, rule }) => ({
     path: `src/app/storage-${name}.ts`,
     source,
@@ -95,6 +116,24 @@ const forbidden: Forbidden[] = [
     says: noFolders
   },
   {
+    path: 'src/simulations/flat-main.ts',
+    source: "export * from '../main'\n",
+    rule: imports,
+    says: noFolders
+  },
+  {
+    path: 'src/simulations/buffer/detour.ts',
+    source: "export * from '../other-simulation/../../hooks/x'\n",
+    rule: imports,
+    says: noFolders
+  },
+  {
+    path: 'src/simulations/buffer/type-annotation.ts',
+    source: "export type A = import('react').FC\n",
+    rule: typeImports,
+    says: 'import()'
+  },
+  {
     path: 'src/simulations/buffer/jsx.tsx',
     source: 'export const view = <p />\n',
     rule: jsx,
@@ -107,10 +146,21 @@ const allowed: Allowed[] = [
     path: `src/hooks/${name}.ts`,
     source
   })),
+  ...Object.entries(dynamicEffectSources).map(([name, source]) => ({
+    path: `src/hooks/${name}.ts`,
+    source
+  })),
   { path: 'src/app/use-state.ts', source: "export { useState } from 'react'\n" },
   ...storageSources.map(({ name, source }) => ({ path: `src/storage/${name}.ts`, source })),
   { path: 'src/simulations/buffer/sibling.ts', source: "export * from './x'\n" },
-  { path: 'src/simulations/buffer/other.ts', source: "export * from '../other-simulation/x'\n" }
+  { path: 'src/simulations/buffer/other.ts', source: "export * from '../other-simulation/x'\n" },
+  // Names of other src/ folders are free inside src/simulations/.
+  { path: 'src/simulations/buffer/own-hooks.ts', source: "export * from './hooks'\n" },
+  { path: 'src/simulations/buffer/own-storage.ts', source: "export * from './storage'\n" },
+  { path: 'src/simulations/buffer/own-app.ts', source: "export * from './app'\n" },
+  { path: 'src/simulations/buffer/sibling-ui.ts', source: "export * from '../ui/x'\n" },
+  { path: 'src/simulations/buffer/package.ts', source: "export * from 'some-lib/styles'\n" },
+  { path: 'src/simulations/flat-child.ts', source: "export * from './hooks/x'\n" }
 ]
 
 let sandbox: string

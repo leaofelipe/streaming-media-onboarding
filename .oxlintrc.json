@@ -23,25 +23,64 @@
         ],
         "no-restricted-globals": [
           "error",
-          { "name": "localStorage", "message": "Only src/storage/ touches localStorage." }
+          {
+            "name": "localStorage",
+            "message": "Only src/storage/ touches localStorage."
+          }
         ],
         "no-restricted-properties": [
           "error",
-          { "property": "localStorage", "message": "Only src/storage/ touches localStorage." }
+          {
+            "property": "localStorage",
+            "message": "Only src/storage/ touches localStorage."
+          },
+          {
+            "property": "useEffect",
+            "message": "Effects live only in src/hooks/: use a hook from there."
+          },
+          {
+            "property": "useLayoutEffect",
+            "message": "Effects live only in src/hooks/: use a hook from there."
+          },
+          {
+            "property": "useInsertionEffect",
+            "message": "Effects live only in src/hooks/: use a hook from there."
+          }
         ]
       }
     },
     {
       "files": ["src/hooks/**"],
       "rules": {
-        "no-restricted-imports": "off"
+        "no-restricted-imports": "off",
+        "no-restricted-properties": [
+          "error",
+          {
+            "property": "localStorage",
+            "message": "Only src/storage/ touches localStorage."
+          }
+        ]
       }
     },
     {
       "files": ["src/storage/**"],
       "rules": {
         "no-restricted-globals": "off",
-        "no-restricted-properties": "off"
+        "no-restricted-properties": [
+          "error",
+          {
+            "property": "useEffect",
+            "message": "Effects live only in src/hooks/: use a hook from there."
+          },
+          {
+            "property": "useLayoutEffect",
+            "message": "Effects live only in src/hooks/: use a hook from there."
+          },
+          {
+            "property": "useInsertionEffect",
+            "message": "Effects live only in src/hooks/: use a hook from there."
+          }
+        ]
       }
     },
     {
@@ -56,13 +95,34 @@
                 "message": "src/simulations/ is pure logic: it does not import React."
               },
               {
-                "regex": "^/|^(\\./)*\\.\\./\\.\\.(/|$)|(^|/)(app|hooks|lessons|storage|styles|ui|visuals)(/|$)",
+                "regex": "^/|^src/|^(\\./)*\\.\\./(\\./)*\\.\\.(/|$)|^(\\.{1,2}/)*[^./][^/]*(/.*)?/\\.\\.(/|$)",
                 "message": "src/simulations/ imports nothing from the other folders of src/."
               }
             ]
           }
         ],
-        "react/react-in-jsx-scope": "error"
+        "react/react-in-jsx-scope": "error",
+        "typescript/consistent-type-imports": "error"
+      }
+    },
+    {
+      "files": ["src/simulations/*"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^react($|-|/)",
+                "message": "src/simulations/ is pure logic: it does not import React."
+              },
+              {
+                "regex": "^/|^src/|^(\\./)*\\.\\.(/|$)|^(\\.{1,2}/)*[^./][^/]*(/.*)?/\\.\\.(/|$)",
+                "message": "src/simulations/ imports nothing from the other folders of src/."
+              }
+            ]
+          }
+        ]
       }
     }
   ]
