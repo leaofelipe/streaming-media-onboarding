@@ -1,0 +1,73 @@
+/* The width of the lesson in the reference, where the menu takes the rest of the window. */
+.page {
+  max-width: 432px;
+}
+
+.panel {
+  margin: 28px 0;
+}
+
+.icons,
+.colors {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icons {
+  display: grid;
+  gap: 14px;
+}
+
+.icons li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icons svg {
+  width: 20px;
+  color: var(--color-text-secondary);
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+.colors {
+  display: grid;
+  gap: 14px;
+}
+
+.colors li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.backdrop {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--color-panel);
+}
+
+/* The panel color would vanish on a backdrop of the same color. */
+.colors li:nth-child(2) .backdrop {
+  background: var(--color-page);
+}
+
+.swatch {
+  flex: 1;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.variables {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}

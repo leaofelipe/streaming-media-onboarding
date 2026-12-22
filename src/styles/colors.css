@@ -1,0 +1,13 @@
+/* The only place where colors are written. Names say what a color is for. */
+:root {
+  color-scheme: dark;
+
+  --color-page: #0b0d0e;
+  --color-panel: #121517;
+  --color-heading: #e4e7ea;
+  --color-text: #b8bdc4;
+  --color-text-secondary: #959ba3;
+  --color-video: #25ad80;
+  --color-done: var(--color-video);
+  --color-term: #4ccb9f;
+}

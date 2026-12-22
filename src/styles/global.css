@@ -1,0 +1,40 @@
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import './colors.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font:
+    400 18px / 1.6 'IBM Plex Sans',
+    sans-serif;
+  /* Without it, macOS draws light text on a dark page thicker than the reference. */
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  padding: 24px 32px 28px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* A term being taught for the first time. */
+dfn {
+  color: var(--color-term);
+  font-style: normal;
+  font-weight: 500;
+}
