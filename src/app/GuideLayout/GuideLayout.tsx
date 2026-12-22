@@ -53,7 +53,8 @@ export function GuideLayout({ curriculum, completedLessonIds }: Props) {
 
   function closeSide() {
     flushSync(() => setIsSideOpen(false))
-    openButton.current?.focus()
+    // The button is at the top of the lesson: scrolling to it would lose the reader's place.
+    openButton.current?.focus({ preventScroll: true })
   }
 
   // Closing a dialog gives the focus back to the button that opened it.

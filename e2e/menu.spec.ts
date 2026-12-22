@@ -83,3 +83,13 @@ test('the menu scrolls inside and stays in view while the lesson scrolls', async
   await expect(page.getByRole('link', { name: 'O ritmo do vídeo' })).toBeInViewport({ ratio: 1 })
   expect(await page.evaluate(() => scrollY)).toBe(1000)
 })
+
+test('closing the menu keeps the place in a tall lesson', async ({ page }) => {
+  await page.goto('/streaming/basics')
+  await page.addStyleTag({ content: 'h1 { height: 3000px }' })
+  await page.evaluate(() => scrollTo(0, 1500))
+
+  await page.getByRole('button', { name: 'Fechar menu' }).click()
+  await expect(page.getByRole('button', { name: 'Abrir menu' })).toBeFocused()
+  expect(await page.evaluate(() => scrollY)).toBe(1500)
+})
