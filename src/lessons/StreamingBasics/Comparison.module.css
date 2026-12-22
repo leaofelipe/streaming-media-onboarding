@@ -1,0 +1,79 @@
+.comparison {
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.side + .side {
+  margin-top: 28px;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.screen {
+  flex: none;
+  display: block;
+}
+
+.frame {
+  fill: var(--color-screen);
+  stroke: var(--color-screen-border);
+  stroke-width: 1.5;
+}
+
+.name {
+  color: var(--color-heading);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.status {
+  margin-top: 4px;
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin: 14px 0 8px;
+  overflow: visible;
+}
+
+.track {
+  fill: var(--color-track);
+}
+
+.received,
+.note {
+  color: var(--color-text-secondary);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.controls button {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--color-button);
+  color: var(--color-heading);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.controls button:hover {
+  background: var(--color-button-hover);
+}
+
+.note {
+  margin-top: 14px;
+}

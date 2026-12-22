@@ -1,0 +1,18 @@
+.essential {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--color-essential);
+}
+
+.label {
+  color: var(--color-essential-label);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.sentence {
+  margin: 6px 0 0;
+  color: var(--color-heading);
+  font-weight: 500;
+}

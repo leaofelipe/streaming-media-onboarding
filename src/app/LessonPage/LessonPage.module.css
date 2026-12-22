@@ -1,0 +1,8 @@
+.content > p {
+  margin: 20px 0 0;
+}
+
+.content > p strong {
+  color: var(--color-heading);
+  font-weight: 500;
+}

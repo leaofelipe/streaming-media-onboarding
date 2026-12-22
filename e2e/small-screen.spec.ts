@@ -33,8 +33,8 @@ test('the menu starts closed, opens over the lesson and goes to another lesson',
 test('the menu closes in every way that keeps the lesson, and the focus returns', async ({
   page
 }) => {
-  await page.goto('/streaming/basics')
-  const next = (await page.getByRole('link', { name: 'Próxima' }).boundingBox())!
+  await page.goto('/streaming/pace')
+  const next = (await page.getByRole('link', { name: 'Concluir' }).boundingBox())!
 
   const ways = {
     'close button': () => page.getByRole('button', { name: 'Fechar menu' }).click(),
@@ -48,7 +48,7 @@ test('the menu closes in every way that keeps the lesson, and the focus returns'
     await close()
     await expect(menu(page), way).toBeHidden()
     await expect(openButton(page), way).toBeFocused()
-    await expect(page, way).toHaveURL('/streaming/basics')
+    await expect(page, way).toHaveURL('/streaming/pace')
   }
 })
 
@@ -130,7 +130,10 @@ test('dots that do not fit go below the block name in one row', async ({ page })
   await page.setViewportSize({ width: 320, height: 640 })
   await page.goto('/streaming/basics')
   const dots = page.getByRole('img', { name: 'Lição 1 de 2' })
-  const name = page.getByText('Streaming', { exact: true }).last()
+  const name = page
+    .locator('main div', { has: dots })
+    .last()
+    .getByText('Streaming', { exact: true })
   expect((await dots.boundingBox())!.y).toBeLessThan((await name.boundingBox())!.y + 20)
 
   // The guide has only two lessons so far, so the test repeats the last one.

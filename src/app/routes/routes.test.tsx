@@ -14,11 +14,11 @@ const curriculum: Block[] = [
 
 afterEach(() => vi.unstubAllGlobals())
 
-function render(path: string, completedLessonIds: string[] = []) {
+function render(path: string, completedLessonIds: string[] = [], blocks = curriculum) {
   const saved = JSON.stringify({ completedLessonIds, menuOpen: true })
   vi.stubGlobal('localStorage', { getItem: () => saved })
 
-  const router = createMemoryRouter(createRoutes(curriculum), {
+  const router = createMemoryRouter(createRoutes(blocks), {
     initialEntries: [path]
   })
   return renderToStaticMarkup(<RouterProvider router={router} />)
@@ -78,6 +78,15 @@ test.each([
 
   expect(all(markup, /(Anterior|Próxima|Próximo bloco|Concluir)/g)).toEqual(texts)
   expect(all(markup, /(lucide-arrow-(?:left|right))/g)).toHaveLength(arrows)
+})
+
+test('a lesson shows the content it brings in the curriculum, or only the title', () => {
+  const Content = () => <p>Conteúdo da a1</p>
+  const lessons = [{ ...lesson('a1'), Content }, lesson('a2')]
+  const blocks = [{ title: 'Bloco A', lessons }]
+
+  expect(render('/a1', [], blocks)).toMatch(/<h1>Título a1<\/h1><div[^>]*><p>Conteúdo da a1/)
+  expect(render('/a2', [], blocks)).toMatch(/<h1>Título a2<\/h1><div class="[^"]*buttons/)
 })
 
 test('an unknown address keeps the menu, without dots and buttons', () => {

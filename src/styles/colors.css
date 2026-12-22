@@ -19,6 +19,14 @@
   --color-check: #07110d;
   --color-backdrop: rgb(0 0 0 / 0.6);
 
+  --color-essential: #0e1f19;
+  --color-essential-label: #4ccb9f;
+
+  --color-screen: #0b0d0e;
+  --color-screen-border: #4a5258;
+  --color-track: #2a3136;
+  --color-playhead: #e4e7ea;
+
   --color-button: #1a1f22;
   --color-button-hover: #22282c;
   --color-button-primary: #e4e7ea;
