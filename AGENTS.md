@@ -17,6 +17,14 @@ Guia interativo que ensina streaming de vídeo do zero. Roda localmente, sem ser
 - O `id` de uma lição é em inglês, permanente e nunca reutilizado, porque o progresso salvo depende dele. Registre cada `id` novo em `src/lessons/curriculum.test.ts` e não tire nenhum de lá.
 - O `path` é em inglês e pode mudar.
 
+## Lições
+
+- Cada lição ensina uma ideia, nesta ordem: título técnico e objetivo, que diz o assunto; ponto de partida; explicação com visuais; "O essencial", em uma frase, com `src/ui/Essential/`.
+- O conteúdo fica em `src/lessons/<Lição>/` e entra no currículo pelo campo `Content`. Sem ele, a lição mostra só o título.
+- O termo técnico do título é explicado logo no começo. Os demais só aparecem depois de ensinados, salvo exceção aprovada.
+- Nos desenhos, verde é vídeo e vermelho é problema, sempre com forma, ícone ou texto junto.
+- Animação usa o relógio `src/hooks/useFrameClock/`. Com `prefers-reduced-motion`, ela avança por etapas, sem nada deslizando.
+
 ## Progresso salvo
 
 - Só `src/storage/` acessa o `localStorage`. As telas recebem o progresso pelo hook `src/app/useProgress/`.
