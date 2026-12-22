@@ -4,5 +4,66 @@
   "categories": {
     "correctness": "warn"
   },
-  "ignorePatterns": ["docs/design/**"]
+  "ignorePatterns": ["docs/design/**"],
+  "overrides": [
+    {
+      "files": ["src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react",
+                "importNames": ["default", "useEffect", "useLayoutEffect", "useInsertionEffect"],
+                "message": "Effects live only in src/hooks/: use a hook from there, and import other React APIs by name."
+              }
+            ]
+          }
+        ],
+        "no-restricted-globals": [
+          "error",
+          { "name": "localStorage", "message": "Only src/storage/ touches localStorage." }
+        ],
+        "no-restricted-properties": [
+          "error",
+          { "property": "localStorage", "message": "Only src/storage/ touches localStorage." }
+        ]
+      }
+    },
+    {
+      "files": ["src/hooks/**"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": ["src/storage/**"],
+      "rules": {
+        "no-restricted-globals": "off",
+        "no-restricted-properties": "off"
+      }
+    },
+    {
+      "files": ["src/simulations/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^react($|-|/)",
+                "message": "src/simulations/ is pure logic: it does not import React."
+              },
+              {
+                "regex": "^/|^(\\./)*\\.\\./\\.\\.(/|$)|(^|/)(app|hooks|lessons|storage|styles|ui|visuals)(/|$)",
+                "message": "src/simulations/ imports nothing from the other folders of src/."
+              }
+            ]
+          }
+        ],
+        "react/react-in-jsx-scope": "error"
+      }
+    }
+  ]
 }
