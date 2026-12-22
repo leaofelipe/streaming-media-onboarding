@@ -1,2 +1,12 @@
 .notebook/
 .specs/
+
+# Tool output
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# Local Claude Code config and worktrees. The .claude/skills link is versioned.
+.claude/*
+!.claude/skills
