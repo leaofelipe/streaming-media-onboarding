@@ -12,14 +12,13 @@ import { useProgress } from '../useProgress/useProgress'
 import styles from './GuideLayout.module.css'
 
 export function GuideLayout({ curriculum }: { curriculum: Block[] }) {
-  const { completedLessonIds, completeLesson } = useProgress()
+  const { completedLessonIds, completeLesson, menuOpen, setMenuOpen } = useProgress()
   const lessonId = useMatches().at(-1)?.handle
   const place = lessonPlaces(curriculum).find(({ lesson }) => lesson.id === lessonId)
 
   const { key: visit } = useLocation()
   // The same width is in GuideLayout.module.css.
   const isSmall = useMediaQuery('(width < 680px)')
-  const [isSideOpen, setIsSideOpen] = useState(true)
   // Choosing a block in the menu lasts until the address changes.
   const [chosen, setChosen] = useState<{ visit: string; openBlock: string | undefined }>()
   const openBlock = chosen?.visit === visit ? chosen.openBlock : place?.block.title
@@ -47,12 +46,12 @@ export function GuideLayout({ curriculum }: { curriculum: Block[] }) {
 
   function openMenu() {
     if (isSmall) dialog.current?.showModal()
-    else flushSync(() => setIsSideOpen(true))
+    else flushSync(() => setMenuOpen(true))
     closeButton.current?.focus()
   }
 
   function closeSide() {
-    flushSync(() => setIsSideOpen(false))
+    flushSync(() => setMenuOpen(false))
     // The button is at the top of the lesson: scrolling to it would lose the reader's place.
     openButton.current?.focus({ preventScroll: true })
   }
@@ -85,7 +84,7 @@ export function GuideLayout({ curriculum }: { curriculum: Block[] }) {
           />
         </dialog>
       ) : (
-        isSideOpen && (
+        menuOpen && (
           <aside className={styles.side}>
             <Menu
               blocks={blocks}
@@ -99,7 +98,7 @@ export function GuideLayout({ curriculum }: { curriculum: Block[] }) {
       <main className={styles.main}>
         <div className={styles.column}>
           <div className={styles.header}>
-            {(isSmall || !isSideOpen) && (
+            {(isSmall || !menuOpen) && (
               <button
                 ref={openButton}
                 type="button"

@@ -12,10 +12,12 @@ export function useProgress() {
 
   return {
     completedLessonIds: progress.completedLessonIds,
+    menuOpen: progress.menuOpen,
     completeLesson: (id: string) =>
       update(current => ({
         ...current,
         completedLessonIds: [...new Set([...current.completedLessonIds, id])]
-      }))
+      })),
+    setMenuOpen: (menuOpen: boolean) => update(current => ({ ...current, menuOpen }))
   }
 }

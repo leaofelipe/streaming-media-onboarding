@@ -132,3 +132,52 @@ test('with the storage blocked, the guide works and forgets on reload', async ({
   await expectMarks(page, ['Não concluída', 'Não concluída'])
   expect(errors).toEqual([])
 })
+
+test('closing the menu in an old tab keeps what another tab completed', async ({
+  page,
+  context
+}) => {
+  const other = await context.newPage()
+  await page.goto('/streaming/basics')
+  await expectMarks(page, ['Não concluída', 'Não concluída'])
+  await other.goto('/streaming/basics')
+  await next(other).click()
+  await expect(other).toHaveURL('/streaming/pace')
+  await next(other).click()
+  await expect(other).toHaveURL('/streaming/basics')
+
+  await page.getByRole('button', { name: 'Fechar menu' }).click()
+
+  expect(await saved(page)).toEqual({
+    completedLessonIds: ['streaming-basics', 'streaming-pace'],
+    menuOpen: false
+  })
+})
+
+test('the small screen menu and the window width do not change the saved menu', async ({
+  page
+}) => {
+  const open = page.getByRole('button', { name: 'Abrir menu' })
+  const side = page.getByRole('complementary')
+  const dialog = page.getByRole('dialog', { name: 'Menu' })
+
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('/streaming/basics')
+  await expect(dialog).toBeHidden()
+  await open.click()
+  await page.getByRole('button', { name: 'Fechar menu' }).click()
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await expect(side).toBeVisible()
+  expect(await saved(page)).toBeNull()
+
+  await page.getByRole('button', { name: 'Fechar menu' }).click()
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.reload()
+  await open.click()
+  await expect(dialog).toBeVisible()
+  await page.getByRole('button', { name: 'Fechar menu' }).click()
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await expect(open).toBeVisible()
+  await expect(side).toHaveCount(0)
+  expect((await saved(page)).menuOpen).toBe(false)
+})
