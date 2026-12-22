@@ -17,10 +17,6 @@ export function StreamingBasics() {
         para chegar inteiro.
       </p>
       <Comparison />
-      <p>
-        <strong>A velocidade é a mesma dos dois lados.</strong> O que muda é a espera. O streaming
-        toca assim que o primeiro bloco chega. O download espera o arquivo inteiro.
-      </p>
       <Essential>Streaming é assistir enquanto o vídeo chega.</Essential>
     </>
   )

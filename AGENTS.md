@@ -24,6 +24,7 @@ Guia interativo que ensina streaming de vídeo do zero. Roda localmente, sem ser
 - O conteúdo fica em `src/lessons/<Lição>/` e entra no currículo pelo campo `Content`. Sem ele, a lição mostra só o título.
 - O termo técnico do título é explicado logo no começo. Os demais só aparecem depois de ensinados, salvo exceção aprovada.
 - Nos desenhos, verde é vídeo e vermelho é problema, sempre com forma, ícone ou texto junto.
+- Painel animado tem três partes, com separador: controle, com "Iniciar animação" e o aviso de tempo; animação; e conclusão em texto. Trocar de fase não move a animação.
 - Animação usa o relógio `src/hooks/useFrameClock/`. Com `prefers-reduced-motion`, ela avança por etapas, sem nada deslizando.
 
 ## Progresso salvo

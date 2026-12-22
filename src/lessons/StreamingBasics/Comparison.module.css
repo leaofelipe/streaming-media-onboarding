@@ -1,4 +1,5 @@
 .comparison {
+  container-type: inline-size;
   margin: 28px 0;
   font-size: 15px;
   line-height: 1.4;
@@ -81,6 +82,7 @@
 }
 
 .received,
+.legend,
 .note {
   color: var(--color-text-secondary);
 }
@@ -88,8 +90,8 @@
 .controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
-  margin-top: 28px;
 }
 
 .controls button {
@@ -107,6 +109,43 @@
   background: var(--color-button-hover);
 }
 
+.controls button[data-primary] {
+  background: var(--color-button-primary);
+  color: var(--color-button-primary-text);
+}
+
+.controls button[data-primary]:hover {
+  background: var(--color-button-primary-hover);
+}
+
+.legend {
+  margin-top: 8px;
+}
+
 .note {
-  margin-top: 14px;
+  flex: 1 1 100%;
+}
+
+/* The note goes beside the buttons only when it fits with two of them: pausing must not move the
+   animation. The width is the one of the panel, with its padding. */
+@container (width >= 608px) {
+  .note {
+    flex-basis: 0;
+  }
+}
+
+.part {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-separator);
+}
+
+.conclusion {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.conclusion strong {
+  color: var(--color-heading);
+  font-weight: 500;
 }

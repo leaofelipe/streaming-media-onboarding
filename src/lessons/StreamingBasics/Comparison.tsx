@@ -16,7 +16,7 @@ import {
 } from './timeline'
 
 const mainButton = {
-  idle: { label: 'Iniciar', type: 'start' },
+  idle: { label: 'Iniciar animação', type: 'start' },
   running: { label: 'Pausar', type: 'pause' },
   paused: { label: 'Continuar', type: 'resume' },
   finished: { label: 'Recomeçar', type: 'start' }
@@ -42,35 +42,13 @@ export function Comparison() {
   return (
     <div className={styles.comparison}>
       <Panel>
-        <div className={styles.side}>
-          <div className={styles.summary}>
-            <Screen content={download.screen} arrived={arrived} />
-            <div>
-              <div className={styles.name}>Download: baixar tudo antes</div>
-              <div className={styles.status}>{download.status}</div>
-            </div>
-          </div>
-          <Bar blocks={downloadBlocks} arrived={arrived} playhead={download.playhead} />
-          <div className={styles.received}>{received}</div>
-        </div>
-        <div className={styles.side}>
-          <div className={styles.summary}>
-            <Screen content={streaming.screen} arrived={arrived} />
-            <div>
-              <div className={styles.name}>Streaming: assistir enquanto chega</div>
-              <div className={styles.status}>{streaming.status}</div>
-            </div>
-          </div>
-          <Bar
-            blocks={streamingBlocks}
-            arrived={arrived}
-            playhead={streaming.playhead}
-            piece={lessMotion ? undefined : pieceInBar(comparison)}
-          />
-          <div className={styles.received}>{received}</div>
-        </div>
         <div className={styles.controls}>
-          <button ref={mainButtonRef} type="button" onClick={() => dispatch({ type })}>
+          <button
+            ref={mainButtonRef}
+            type="button"
+            data-primary={phase === 'idle' || undefined}
+            onClick={() => dispatch({ type })}
+          >
             {label}
           </button>
           {phase === 'paused' && (
@@ -78,12 +56,45 @@ export function Comparison() {
               Recomeçar
             </button>
           )}
+          <div className={styles.note}>Tempo acelerado: cada segundo aqui vale 3&nbsp;minutos.</div>
         </div>
-        <div className={styles.note}>
-          No streaming, cada bloco é uma parte do filme, e a linha clara mostra o ponto que está
-          tocando.
+        <div className={styles.part}>
+          <div className={styles.side}>
+            <div className={styles.summary}>
+              <Screen content={download.screen} arrived={arrived} />
+              <div>
+                <div className={styles.name}>Download: baixar tudo antes</div>
+                <div className={styles.status}>{download.status}</div>
+              </div>
+            </div>
+            <Bar blocks={downloadBlocks} arrived={arrived} playhead={download.playhead} />
+            <div className={styles.received}>{received}</div>
+          </div>
+          <div className={styles.side}>
+            <div className={styles.summary}>
+              <Screen content={streaming.screen} arrived={arrived} />
+              <div>
+                <div className={styles.name}>Streaming: assistir enquanto chega</div>
+                <div className={styles.status}>{streaming.status}</div>
+              </div>
+            </div>
+            <Bar
+              blocks={streamingBlocks}
+              arrived={arrived}
+              playhead={streaming.playhead}
+              piece={lessMotion ? undefined : pieceInBar(comparison)}
+            />
+            <div className={styles.received}>{received}</div>
+            <div className={styles.legend}>
+              No streaming, cada bloco é uma parte do filme, e a linha clara mostra o ponto que está
+              tocando.
+            </div>
+          </div>
         </div>
-        <div className={styles.note}>Tempo acelerado: cada segundo aqui vale 3&nbsp;minutos.</div>
+        <div className={`${styles.part} ${styles.conclusion}`}>
+          <strong>A velocidade é a mesma dos dois lados.</strong> O que muda é a espera. O streaming
+          toca assim que o primeiro bloco chega. O download espera o arquivo inteiro.
+        </div>
       </Panel>
     </div>
   )
