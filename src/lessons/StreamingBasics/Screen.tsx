@@ -11,7 +11,8 @@ export function Screen({ content, arrived }: Props) {
       <rect className={styles.frame} x="1" y="1" width="94" height="58" rx="8" />
       {content === 'waiting' && <Hourglass className={styles.waiting} x="37" y="19" size={24} />}
       {content === 'ready' && <path className={styles.ready} d="M42 21v18l15-9z" />}
-      {content === 'playing' && <Film arrived={arrived} />}
+      {(content === 'playing' || content === 'paused') && <Film arrived={arrived} />}
+      {content === 'paused' && <path className={styles.pause} d="M43 21v18M53 21v18" />}
     </svg>
   )
 }

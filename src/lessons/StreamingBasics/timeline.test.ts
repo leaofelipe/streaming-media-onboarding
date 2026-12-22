@@ -3,6 +3,7 @@ import {
   downloadBlocks,
   filledPart,
   initialComparison,
+  inSteps,
   pieceInBar,
   positionInBar,
   reduceComparison,
@@ -117,4 +118,30 @@ test('a piece enters from the right and goes to what already arrived', () => {
   expect(pieceInBar({ phase: 'paused', seconds: 945 })).toBe(halfway)
   expect(pieceInBar(initialComparison)).toBeUndefined()
   expect(pieceInBar({ phase: 'finished', seconds: 1800 })).toBeUndefined()
+})
+
+test('the streaming screen shows the pause, and the download goes on waiting', () => {
+  const { download, streaming } = viewComparison({ phase: 'paused', seconds: 840 })
+
+  expect([download.screen, download.status]).toEqual(['waiting', 'Esperando há 14 min'])
+  expect([streaming.screen, streaming.status]).toEqual(['paused', 'Assistindo'])
+  expect(viewComparison({ phase: 'paused', seconds: 4 }).streaming.screen).toBe('waiting')
+})
+
+test('with less motion, time stops only where a block finishes arriving', () => {
+  const minutes = (seconds: number) => Math.floor(inSteps(running(seconds)).seconds / 60)
+  const steps = new Set(Array.from({ length: 1801 }, (_, s) => inSteps(running(s)).seconds))
+
+  expect(steps.size).toBe(12)
+  expect(inSteps(running(4)).seconds).toBe(0)
+  expect(inSteps(running(5)).seconds).toBe(5)
+  expect(minutes(14 * 60)).toBe(12)
+  expect(status(inSteps(running(14 * 60)))).toEqual(['Esperando há 12 min', 'Assistindo'])
+  expect([...steps].map(seconds => Math.floor(seconds / 60))).toEqual([
+    0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30
+  ])
+  expect(inSteps({ phase: 'finished', seconds: 1800 })).toEqual({
+    phase: 'finished',
+    seconds: 1800
+  })
 })

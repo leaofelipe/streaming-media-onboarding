@@ -39,7 +39,7 @@ export function reduceComparison(comparison: Comparison, action: Action): Compar
 
 /** What one side shows. `playhead` is the point of the film being played, from 0 to 1. */
 export type Side = {
-  screen: 'empty' | 'waiting' | 'playing' | 'ready'
+  screen: 'empty' | 'waiting' | 'playing' | 'paused' | 'ready'
   status: string
   playhead: number | undefined
 }
@@ -88,7 +88,7 @@ function viewStreaming(phase: Phase, seconds: number): Side {
     return { screen: 'waiting', status: 'Esperando', playhead: undefined }
   }
   return {
-    screen: 'playing',
+    screen: phase === 'paused' ? 'paused' : 'playing',
     status: phase === 'finished' ? 'Esperou 5 segundos' : 'Assistindo',
     playhead: (seconds - streamingWaitSeconds) / filmSeconds
   }
@@ -101,20 +101,28 @@ const firstWidth = 2
 const gap = 0.8
 const equalBlocks = 10
 const equalWidth = (100 - firstWidth - gap * equalBlocks) / equalBlocks
-const firstPart = streamingWaitSeconds / arrivalSeconds
+
+/** When each block of the streaming finishes arriving, in seconds. */
+const blockEnds = Array.from(
+  { length: equalBlocks + 1 },
+  (_, index) =>
+    streamingWaitSeconds + ((arrivalSeconds - streamingWaitSeconds) * index) / equalBlocks
+)
 
 export const downloadBlocks: Block[] = [{ x: 0, width: 100, from: 0, to: 1 }]
 
 // The first block holds what arrives before the film starts. At scale it would be too thin to see.
-export const streamingBlocks: Block[] = [
-  { x: 0, width: firstWidth, from: 0, to: firstPart },
-  ...Array.from({ length: equalBlocks }, (_, index) => ({
-    x: firstWidth + gap + index * (equalWidth + gap),
-    width: equalWidth,
-    from: firstPart + ((1 - firstPart) * index) / equalBlocks,
-    to: firstPart + ((1 - firstPart) * (index + 1)) / equalBlocks
-  }))
-]
+export const streamingBlocks: Block[] = blockEnds.map((end, index) => ({
+  x: index === 0 ? 0 : firstWidth + gap + (index - 1) * (equalWidth + gap),
+  width: index === 0 ? firstWidth : equalWidth,
+  from: (blockEnds[index - 1] ?? 0) / arrivalSeconds,
+  to: end / arrivalSeconds
+}))
+
+/** With less motion, time shows only the moments when a block finishes arriving. */
+export function inSteps({ phase, seconds }: Comparison): Comparison {
+  return { phase, seconds: blockEnds.findLast(end => end <= seconds) ?? 0 }
+}
 
 /** How much of the block is full, from 0 to 1. */
 export function filledPart({ from, to }: Block, arrived: number): number {

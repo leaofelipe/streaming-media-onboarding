@@ -1,5 +1,6 @@
-import { useReducer } from 'react'
+import { useReducer, useRef } from 'react'
 import { useFrameClock } from '../../hooks/useFrameClock/useFrameClock'
+import { useMediaQuery } from '../../hooks/useMediaQuery/useMediaQuery'
 import { Panel } from '../../ui/Panel/Panel'
 import { Bar } from './Bar'
 import styles from './Comparison.module.css'
@@ -7,6 +8,7 @@ import { Screen } from './Screen'
 import {
   downloadBlocks,
   initialComparison,
+  inSteps,
   pieceInBar,
   reduceComparison,
   streamingBlocks,
@@ -25,8 +27,17 @@ export function Comparison() {
   const { phase } = comparison
   useFrameClock(phase === 'running', elapsed => dispatch({ type: 'frame', elapsed }))
 
-  const { arrived, received, download, streaming } = viewComparison(comparison)
+  const lessMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const shown = lessMotion ? inSteps(comparison) : comparison
+  const { arrived, received, download, streaming } = viewComparison(shown)
   const { label, type } = mainButton[phase]
+  const mainButtonRef = useRef<HTMLButtonElement>(null)
+
+  function restart() {
+    // This button goes away when the comparison runs, and the focus would go with it.
+    mainButtonRef.current?.focus()
+    dispatch({ type: 'start' })
+  }
 
   return (
     <div className={styles.comparison}>
@@ -54,14 +65,19 @@ export function Comparison() {
             blocks={streamingBlocks}
             arrived={arrived}
             playhead={streaming.playhead}
-            piece={pieceInBar(comparison)}
+            piece={lessMotion ? undefined : pieceInBar(comparison)}
           />
           <div className={styles.received}>{received}</div>
         </div>
         <div className={styles.controls}>
-          <button type="button" onClick={() => dispatch({ type })}>
+          <button ref={mainButtonRef} type="button" onClick={() => dispatch({ type })}>
             {label}
           </button>
+          {phase === 'paused' && (
+            <button type="button" onClick={restart}>
+              Recomeçar
+            </button>
+          )}
         </div>
         <div className={styles.note}>
           No streaming, cada bloco é uma parte do filme, e a linha clara mostra o ponto que está
