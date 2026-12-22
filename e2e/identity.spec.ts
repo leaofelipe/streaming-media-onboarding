@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { drawnFonts } from './drawn-fonts'
 
-const pages = ['/', '/amostra']
+const pages = ['/', '/sample']
 
 test('the guide shows its name in the approved type and colors', async ({ page }) => {
   await page.goto('/')

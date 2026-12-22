@@ -34,7 +34,7 @@ O segundo comando baixa o Chromium sem janela, usado pelos testes E2E. Rode uma 
 
 ## Página de amostra
 
-`/amostra`, no mesmo endereço do guia, mostra a fonte, as cores, o painel e os ícones. O guia não tem link para ela.
+`/sample`, no mesmo endereço do guia, mostra a fonte, as cores, o painel e os ícones. O guia não tem link para ela.
 
 ## Portas
 

@@ -11,7 +11,7 @@ test('the guide does not link to the sample page', async ({ page }) => {
 })
 
 test('the title and the panel look like the reference', async ({ page }) => {
-  await page.goto('/amostra')
+  await page.goto('/sample')
 
   const heading = page.getByRole('heading', { level: 1, name: 'Amostra' })
   await expect(heading).toHaveCSS('font-size', '28px')
@@ -33,7 +33,7 @@ test('the title and the panel look like the reference', async ({ page }) => {
 })
 
 test('text, new term and secondary text follow the identity', async ({ page }) => {
-  await page.goto('/amostra')
+  await page.goto('/sample')
 
   const text = page.getByText('Um vídeo é uma sequência')
   await expect(text).toHaveCSS('font-size', '18px')
@@ -63,7 +63,7 @@ const colors = [
 
 for (const { use, swatches } of colors) {
   test(`the sample page shows the color for "${use}"`, async ({ page }) => {
-    await page.goto('/amostra')
+    await page.goto('/sample')
 
     const item = page
       .getByRole('listitem')
@@ -87,7 +87,7 @@ for (const { name, size } of [
   { name: 'Seta para cima', size: '16' }
 ]) {
   test(`the sample page shows the icon "${name}"`, async ({ page }) => {
-    await page.goto('/amostra')
+    await page.goto('/sample')
 
     const icon = page.getByRole('listitem').filter({ hasText: name }).locator('svg')
     await expect(icon).toBeVisible()
@@ -102,7 +102,7 @@ for (const { selector, font } of [
   { selector: 'dfn', font: 'IBMPlexSans-Medium' }
 ]) {
   test(`<${selector}> is drawn with ${font}`, async ({ page }) => {
-    await page.goto('/amostra')
+    await page.goto('/sample')
     await page.evaluate(() => document.fonts.ready)
 
     // The paragraph has accents, so a font without them would show up here as a second one.

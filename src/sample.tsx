@@ -5,7 +5,7 @@ import './styles/global.css'
 
 const container = document.getElementById('root')
 
-if (!container) throw new Error('amostra.html is missing the #root element')
+if (!container) throw new Error('sample.html is missing the #root element')
 
 createRoot(container).render(
   <StrictMode>
