@@ -1,5 +1,5 @@
 .comparison {
-  margin-top: 28px;
+  margin: 28px 0;
   font-size: 15px;
   line-height: 1.4;
 }
@@ -25,6 +25,26 @@
   stroke-width: 1.5;
 }
 
+.waiting {
+  color: var(--color-text-secondary);
+}
+
+.ready {
+  fill: var(--color-playhead);
+  stroke: var(--color-playhead);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.sun {
+  fill: var(--color-video-light);
+}
+
+.hill,
+.video {
+  fill: var(--color-video);
+}
+
 .name {
   color: var(--color-heading);
   font-size: 16px;
@@ -45,6 +65,13 @@
 
 .track {
   fill: var(--color-track);
+}
+
+.playhead {
+  fill: var(--color-playhead);
+  stroke: var(--color-panel);
+  stroke-width: 1.5;
+  paint-order: stroke;
 }
 
 .received,
