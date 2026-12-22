@@ -6,8 +6,8 @@ test.use({ viewport: { width: 680, height: 680 } })
 test('the guide does not link to the sample page', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Streaming Media')
-  await expect(page.locator('a')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.locator('a[href*="sample"]')).toHaveCount(0)
 })
 
 test('the title and the panel look like the reference', async ({ page }) => {

@@ -1,0 +1,108 @@
+.menu {
+  width: 248px;
+  height: 100dvh;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--color-menu);
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.menu a:not(:focus-visible) {
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu button:hover {
+  color: var(--color-menu-hover);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.guide {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.close {
+  color: inherit;
+}
+
+.close svg {
+  display: block;
+}
+
+.block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 0;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.currentBlock {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.block svg {
+  flex: none;
+  color: var(--color-menu-arrow);
+}
+
+.lessons {
+  margin: 0;
+  padding: 6px 0 14px;
+  list-style: none;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  color: inherit;
+}
+
+.lesson[aria-current] {
+  color: var(--color-heading);
+  font-weight: 500;
+}
+
+.mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.empty {
+  fill: none;
+  stroke: var(--color-lesson-empty);
+  stroke-width: 1.5;
+}
+
+.lesson[aria-current] .empty {
+  stroke: var(--color-heading);
+}
+
+.done {
+  fill: var(--color-done);
+}
+
+.check {
+  fill: none;
+  stroke: var(--color-check);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

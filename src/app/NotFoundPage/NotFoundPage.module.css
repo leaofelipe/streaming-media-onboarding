@@ -1,0 +1,15 @@
+.notice {
+  margin: 28px 0;
+}
+
+.link {
+  color: var(--color-heading);
+  text-underline-offset: 5px;
+}
+
+/* The link is always underlined, so its focus needs another sign. */
+.link:focus-visible {
+  outline: 2px solid var(--color-heading);
+  outline-offset: 4px;
+  border-radius: 4px;
+}

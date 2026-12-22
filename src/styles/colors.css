@@ -10,4 +10,18 @@
   --color-video: #25ad80;
   --color-done: var(--color-video);
   --color-term: #4ccb9f;
+
+  --color-menu: #0f1213;
+  --color-menu-hover: #ffffff;
+  --color-menu-arrow: #6b737a;
+  --color-lesson-empty: #4a5258;
+  --color-lesson-line: #3a4147;
+  --color-check: #07110d;
+  --color-backdrop: rgb(0 0 0 / 0.6);
+
+  --color-button: #1a1f22;
+  --color-button-hover: #22282c;
+  --color-button-primary: #e4e7ea;
+  --color-button-primary-hover: #ffffff;
+  --color-button-primary-text: #0b0d0e;
 }

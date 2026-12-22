@@ -1,0 +1,38 @@
+.dots {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px;
+}
+
+.dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  /* A shadow keeps the 1.5px that a border would round down on common screens. */
+  box-shadow: inset 0 0 0 1.5px var(--color-lesson-empty);
+}
+
+.dot[data-completed] {
+  background: var(--color-done);
+  box-shadow: none;
+}
+
+.dot[data-current] {
+  background: var(--color-heading);
+  box-shadow: none;
+}
+
+/* When the dots do not fit in one row, the lines shrink. */
+.line {
+  width: 14px;
+  min-width: 2px;
+  height: 2px;
+  margin: 0 1px;
+  background: var(--color-lesson-line);
+}
+
+.line[data-completed] {
+  background: var(--color-done);
+}
