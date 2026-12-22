@@ -32,6 +32,10 @@ O segundo comando baixa o Chromium sem janela, usado pelos testes E2E. Rode uma 
 | `pnpm typecheck` | Confere os tipos                          |
 | `pnpm verify`    | Roda lint, tipos, todos os testes e build |
 
+## Página de amostra
+
+`/amostra`, no mesmo endereço do guia, mostra a fonte, as cores, o painel e os ícones. O guia não tem link para ela.
+
 ## Portas
 
 O guia abre sempre em `http://localhost:5280`, porque o navegador guarda o progresso por endereço. Se a porta estiver ocupada, `pnpm dev` avisa e não abre em outra.
