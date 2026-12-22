@@ -9,6 +9,7 @@ Guia interativo que ensina streaming de vídeo do zero. Roda localmente, sem ser
 - Antes de concluir uma tarefa, rode `pnpm verify`.
 - `useEffect` só em `src/hooks/`, em um hook que sincroniza com algo externo ao React.
 - Controles em HTML nativo (`<button>`, `<input>`, `<details>`, `<dialog>`), sem biblioteca de componentes.
+- Ícone de interface vem sempre do `lucide-react`, nunca desenhado à mão. Ilustração de lição, como o filme da comparação, pode ser desenhada em SVG.
 - Cor só é escrita em `src/styles/`. Os componentes usam as variáveis `--color-*`, com nome pelo uso.
 
 ## Currículo
