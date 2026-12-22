@@ -181,3 +181,28 @@ test('the small screen menu and the window width do not change the saved menu', 
   await expect(side).toHaveCount(0)
   expect((await saved(page)).menuOpen).toBe(false)
 })
+
+test('a damaged record does not break the guide, and an unknown lesson stays saved', async ({
+  page
+}) => {
+  const errors: Error[] = []
+  page.on('pageerror', error => errors.push(error))
+  const open = async (record: string) => {
+    await page.goto('/streaming/basics')
+    await page.evaluate(([name, value]) => localStorage.setItem(name!, value!), [key, record])
+    await page.goto('/streaming/pace')
+  }
+
+  await open('{not json')
+  await expectMarks(page, ['Não concluída', 'Não concluída'])
+
+  await open('{"completedLessonIds":["lesson-gone","streaming-basics"],"menuOpen":"x"}')
+  await expectMarks(page, ['Concluída', 'Não concluída'])
+  await next(page).click()
+  await expectMarks(page, ['Concluída', 'Concluída'])
+  expect(await saved(page)).toEqual({
+    completedLessonIds: ['lesson-gone', 'streaming-basics', 'streaming-pace'],
+    menuOpen: true
+  })
+  expect(errors).toEqual([])
+})

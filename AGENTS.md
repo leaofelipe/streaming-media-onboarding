@@ -17,6 +17,12 @@ Guia interativo que ensina streaming de vídeo do zero. Roda localmente, sem ser
 - O `id` de uma lição é em inglês, permanente e nunca reutilizado, porque o progresso salvo depende dele. Registre cada `id` novo em `src/lessons/curriculum.test.ts` e não tire nenhum de lá.
 - O `path` é em inglês e pode mudar.
 
+## Progresso salvo
+
+- Só `src/storage/` acessa o `localStorage`. As telas recebem o progresso pelo hook `src/app/useProgress/`.
+- Tudo fica na chave `streaming-media-onboarding`, com `completedLessonIds` e `menuOpen`.
+- Cada gravação relê o registro e muda só o que o gesto mudou, para uma aba não apagar o que outra salvou.
+
 ## Linear
 
 - Workspace: `streaming-media-onboarding`

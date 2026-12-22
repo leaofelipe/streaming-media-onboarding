@@ -8,13 +8,22 @@ export type Progress = {
 }
 
 export function readProgress(): Progress {
-  const initial: Progress = { completedLessonIds: [], menuOpen: true }
+  const { completedLessonIds, menuOpen } = readRecord()
 
+  // A damaged field does not take the other one with it.
+  return {
+    completedLessonIds: Array.isArray(completedLessonIds)
+      ? [...new Set(completedLessonIds.filter(id => typeof id === 'string'))]
+      : [],
+    menuOpen: typeof menuOpen === 'boolean' ? menuOpen : true
+  }
+}
+
+function readRecord(): { [field in keyof Progress]?: unknown } {
   try {
-    const saved = localStorage.getItem(key)
-    return saved ? { ...initial, ...JSON.parse(saved) } : initial
+    return JSON.parse(localStorage.getItem(key) ?? '{}') ?? {}
   } catch {
-    return initial
+    return {}
   }
 }
 
@@ -25,4 +34,8 @@ export function saveProgress(change: (saved: Progress) => Progress) {
   } catch {
     // The browser blocks the storage or it is full: the guide works without saving.
   }
+}
+
+export function clearCompletedLessons() {
+  saveProgress(saved => ({ ...saved, completedLessonIds: [] }))
 }

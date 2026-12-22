@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { readProgress, saveProgress, type Progress } from './progress'
+import { clearCompletedLessons, readProgress, saveProgress, type Progress } from './progress'
 
 const key = 'streaming-media-onboarding'
 const initial = { completedLessonIds: [], menuOpen: true }
@@ -49,6 +49,7 @@ test('with the storage blocked, it reads the initial progress and saving does no
 
   expect(readProgress()).toEqual(initial)
   expect(() => saveProgress(complete('a'))).not.toThrow()
+  expect(clearCompletedLessons).not.toThrow()
 })
 
 test('with the storage full, saving does not throw and the last record stays', () => {
@@ -62,4 +63,39 @@ test('with the storage full, saving does not throw and the last record stays', (
 
   expect(() => saveProgress(complete('b'))).not.toThrow()
   expect(readProgress().completedLessonIds).toEqual(['a'])
+})
+
+test.each([
+  { record: '{not json', progress: initial },
+  { record: '', progress: initial },
+  { record: 'null', progress: initial },
+  { record: '[]', progress: initial },
+  { record: '"x"', progress: initial },
+  { record: '{}', progress: initial },
+  {
+    record: '{"completedLessonIds":["a"],"menuOpen":"x"}',
+    progress: { completedLessonIds: ['a'], menuOpen: true }
+  },
+  {
+    record: '{"completedLessonIds":"x","menuOpen":false}',
+    progress: { completedLessonIds: [], menuOpen: false }
+  },
+  {
+    record: '{"completedLessonIds":["a",7,null,"a"],"menuOpen":false}',
+    progress: { completedLessonIds: ['a'], menuOpen: false }
+  }
+])('from the damaged record $record it keeps what it can read', ({ record, progress }) => {
+  items.set(key, record)
+  expect(readProgress()).toEqual(progress)
+
+  saveProgress(saved => saved)
+  expect(savedProgress()).toEqual(progress)
+})
+
+test('clearing removes every completed lesson and keeps the menu', () => {
+  items.set(key, '{"completedLessonIds":["a","lesson-gone"],"menuOpen":false}')
+
+  clearCompletedLessons()
+
+  expect(savedProgress()).toEqual({ completedLessonIds: [], menuOpen: false })
 })

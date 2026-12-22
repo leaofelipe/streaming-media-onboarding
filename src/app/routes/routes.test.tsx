@@ -53,6 +53,13 @@ test('completed lessons get the check in the menu and green dots, with green lin
   expect(markup).toContain('aria-label="Lição 3 de 4"')
 })
 
+test('a completed lesson that is not in the curriculum is ignored, and the others stay', () => {
+  const markup = render('/a3', ['lesson-gone', 'a1'])
+
+  expect(marks(markup)).toEqual(['Concluída', ...Array(3).fill('Não concluída')])
+  expect(spans(markup, 'dot')).toEqual(['completed', '', 'current', ''])
+})
+
 test('no lesson is completed when the list is empty', () => {
   const markup = render('/a3')
 
