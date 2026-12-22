@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, PanelLeftClose } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp, Circle, PanelLeftClose } from 'lucide-react'
 import type { Ref } from 'react'
 import { Link } from 'react-router'
 import styles from './Menu.module.css'
@@ -76,13 +76,16 @@ export function Menu({ blocks, closeButtonRef, onToggleBlock, onClose, onChooseL
 
 function LessonMark({ isCompleted }: { isCompleted: boolean }) {
   return isCompleted ? (
-    <svg className={styles.mark} viewBox="0 0 22 22" role="img" aria-label="Concluída">
-      <circle className={styles.done} cx="11" cy="11" r="11" />
-      <path className={styles.check} d="M6.5 11.3 L9.6 14.3 L15.5 8.2" />
-    </svg>
+    <Check className={styles.done} size={22} strokeWidth={3} role="img" aria-label="Concluída" />
   ) : (
-    <svg className={styles.mark} viewBox="0 0 22 22" role="img" aria-label="Não concluída">
-      <circle className={styles.empty} cx="11" cy="11" r="10" />
-    </svg>
+    // The view box without the usual margin makes the circle as large as the completed mark.
+    <Circle
+      className={styles.empty}
+      size={22}
+      viewBox="1 1 22 22"
+      strokeWidth={1.5}
+      role="img"
+      aria-label="Não concluída"
+    />
   )
 }

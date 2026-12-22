@@ -8,6 +8,7 @@
   --color-text: #b8bdc4;
   --color-text-secondary: #959ba3;
   --color-video: #25ad80;
+  --color-video-light: #4ccb9f;
   --color-done: var(--color-video);
   --color-term: #4ccb9f;
 
@@ -18,6 +19,15 @@
   --color-lesson-line: #3a4147;
   --color-check: #07110d;
   --color-backdrop: rgb(0 0 0 / 0.6);
+
+  --color-essential: #0e1f19;
+  --color-essential-label: #4ccb9f;
+
+  --color-screen: #0b0d0e;
+  --color-screen-border: #4a5258;
+  --color-track: #2a3136;
+  --color-playhead: #e4e7ea;
+  --color-separator: #22282c;
 
   --color-button: #1a1f22;
   --color-button-hover: #22282c;
