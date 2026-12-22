@@ -2,6 +2,7 @@ import { PanelLeftOpen } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router'
+import { useMediaQuery } from '../../hooks/useMediaQuery/useMediaQuery'
 import type { Block } from '../../lessons/curriculum'
 import { lessonPlaces, visibleBlocks } from '../../lessons/navigation'
 import { LessonButtons } from '../../ui/LessonButtons/LessonButtons'
@@ -16,13 +17,16 @@ export function GuideLayout({ curriculum, completedLessonIds }: Props) {
   const place = lessonPlaces(curriculum).find(({ lesson }) => lesson.id === lessonId)
 
   const { key: visit } = useLocation()
-  const [isMenuOpen, setIsMenuOpen] = useState(true)
+  // The same width is in GuideLayout.module.css.
+  const isSmall = useMediaQuery('(width < 680px)')
+  const [isSideOpen, setIsSideOpen] = useState(true)
   // Choosing a block in the menu lasts until the address changes.
   const [chosen, setChosen] = useState<{ visit: string; openBlock: string | undefined }>()
   const openBlock = chosen?.visit === visit ? chosen.openBlock : place?.block.title
 
   const openButton = useRef<HTMLButtonElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
 
   const blocks = visibleBlocks(curriculum).map(({ title, lessons }) => ({
     title,
@@ -42,31 +46,59 @@ export function GuideLayout({ curriculum, completedLessonIds }: Props) {
   }
 
   function openMenu() {
-    flushSync(() => setIsMenuOpen(true))
+    if (isSmall) dialog.current?.showModal()
+    else flushSync(() => setIsSideOpen(true))
     closeButton.current?.focus()
   }
 
-  function closeMenu() {
-    flushSync(() => setIsMenuOpen(false))
+  function closeSide() {
+    flushSync(() => setIsSideOpen(false))
     openButton.current?.focus()
+  }
+
+  // Closing a dialog gives the focus back to the button that opened it.
+  function closeDialog() {
+    dialog.current?.close()
   }
 
   return (
     <div className={styles.layout}>
-      {isMenuOpen && (
-        <aside className={styles.side}>
+      {isSmall ? (
+        // The key makes a new, closed dialog when the address changes, also with Back.
+        <dialog
+          key={visit}
+          ref={dialog}
+          className={styles.dialog}
+          aria-label="Menu"
+          onClick={event => {
+            // The menu fills the dialog, so only a click outside it reaches the dialog itself.
+            if (event.target === event.currentTarget) closeDialog()
+          }}
+        >
           <Menu
             blocks={blocks}
             closeButtonRef={closeButton}
             onToggleBlock={toggleBlock}
-            onClose={closeMenu}
+            onClose={closeDialog}
+            onChooseLink={closeDialog}
           />
-        </aside>
+        </dialog>
+      ) : (
+        isSideOpen && (
+          <aside className={styles.side}>
+            <Menu
+              blocks={blocks}
+              closeButtonRef={closeButton}
+              onToggleBlock={toggleBlock}
+              onClose={closeSide}
+            />
+          </aside>
+        )
       )}
       <main className={styles.main}>
         <div className={styles.column}>
           <div className={styles.header}>
-            {!isMenuOpen && (
+            {(isSmall || !isSideOpen) && (
               <button
                 ref={openButton}
                 type="button"

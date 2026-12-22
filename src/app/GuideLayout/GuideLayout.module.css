@@ -10,6 +10,23 @@
   height: 100dvh;
 }
 
+.dialog {
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+/* The lesson behind the open menu does not scroll. */
+:root:has(.dialog[open]) {
+  overflow: hidden;
+}
+
 .main {
   display: flex;
   flex: 1;
@@ -55,4 +72,11 @@
 .buttons {
   margin-top: auto;
   padding-top: 28px;
+}
+
+/* The same width is in GuideLayout.tsx. */
+@media (width < 680px) {
+  .main {
+    padding-inline: 20px;
+  }
 }
