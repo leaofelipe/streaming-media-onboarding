@@ -9,8 +9,7 @@ const container = document.getElementById('root')
 
 if (!container) throw new Error('index.html is missing the #root element')
 
-// Nothing is saved yet, so no lesson is completed.
-const router = createBrowserRouter(createRoutes(curriculum, []))
+const router = createBrowserRouter(createRoutes(curriculum))
 
 createRoot(container).render(
   <StrictMode>

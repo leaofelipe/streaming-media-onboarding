@@ -8,11 +8,11 @@ import { lessonPlaces, visibleBlocks } from '../../lessons/navigation'
 import { LessonButtons } from '../../ui/LessonButtons/LessonButtons'
 import { LessonDots } from '../../ui/LessonDots/LessonDots'
 import { Menu, type MenuBlock } from '../../ui/Menu/Menu'
+import { useProgress } from '../useProgress/useProgress'
 import styles from './GuideLayout.module.css'
 
-type Props = { curriculum: Block[]; completedLessonIds: readonly string[] }
-
-export function GuideLayout({ curriculum, completedLessonIds }: Props) {
+export function GuideLayout({ curriculum }: { curriculum: Block[] }) {
+  const { completedLessonIds, completeLesson } = useProgress()
   const lessonId = useMatches().at(-1)?.handle
   const place = lessonPlaces(curriculum).find(({ lesson }) => lesson.id === lessonId)
 
@@ -124,6 +124,7 @@ export function GuideLayout({ curriculum, completedLessonIds }: Props) {
               <LessonButtons
                 previousPath={place.previous?.path}
                 next={{ ...place.next, hasArrow: place.next.label !== 'Concluir' }}
+                onNext={() => completeLesson(place.lesson.id)}
               />
             </div>
           )}

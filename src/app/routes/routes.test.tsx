@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import type { Block } from '../../lessons/curriculum'
 import { createRoutes } from './routes'
 
@@ -12,8 +12,13 @@ const curriculum: Block[] = [
   { title: 'Bloco B', lessons: ['b1', 'b2'].map(lesson) }
 ]
 
-function render(path: string, completed: string[] = []) {
-  const router = createMemoryRouter(createRoutes(curriculum, completed), {
+afterEach(() => vi.unstubAllGlobals())
+
+function render(path: string, completedLessonIds: string[] = []) {
+  const saved = JSON.stringify({ completedLessonIds, menuOpen: true })
+  vi.stubGlobal('localStorage', { getItem: () => saved })
+
+  const router = createMemoryRouter(createRoutes(curriculum), {
     initialEntries: [path]
   })
   return renderToStaticMarkup(<RouterProvider router={router} />)
