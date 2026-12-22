@@ -1,0 +1,6 @@
+.panel {
+  min-height: 220px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--color-panel);
+}
