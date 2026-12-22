@@ -53,7 +53,7 @@ test('Enter on "Concluir" completes the last lesson, only once', async ({ page }
 
 test('no other way out of a lesson completes it', async ({ page }) => {
   await page.goto('/streaming/basics')
-  await page.getByRole('link', { name: 'O ritmo do vídeo' }).click()
+  await page.getByRole('link', { name: 'Bitrate e banda' }).click()
   await expect(page).toHaveURL('/streaming/pace')
   await page.getByRole('link', { name: 'Anterior' }).click()
   await expect(page).toHaveURL('/streaming/basics')

@@ -15,14 +15,14 @@ export const curriculum: Block[] = [
     lessons: [
       {
         id: 'streaming-basics',
-        title: 'Streaming é assistir enquanto o vídeo chega',
-        shortTitle: 'Assistir enquanto chega',
+        title: 'Streaming e download: qual é a diferença',
+        shortTitle: 'Streaming e download',
         path: '/streaming/basics'
       },
       {
         id: 'streaming-pace',
-        title: 'O vídeo precisa chegar no ritmo em que é assistido',
-        shortTitle: 'O ritmo do vídeo',
+        title: 'Bitrate e banda: quando o vídeo trava',
+        shortTitle: 'Bitrate e banda',
         path: '/streaming/pace'
       }
     ]

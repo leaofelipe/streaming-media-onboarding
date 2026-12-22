@@ -25,7 +25,7 @@ test('the menu starts closed, opens over the lesson and goes to another lesson',
   expect(await title.boundingBox()).toEqual(before)
   await expect(menu(page)).toHaveCSS('width', '248px')
 
-  await menu(page).getByRole('link', { name: 'O ritmo do vídeo' }).click()
+  await menu(page).getByRole('link', { name: 'Bitrate e banda' }).click()
   await expect(page).toHaveURL('/streaming/pace')
   await expect(menu(page)).toBeHidden()
 })
@@ -57,7 +57,7 @@ test('the menu closes with the current lesson, the guide name and Back', async (
   await page.getByRole('link', { name: 'Próxima' }).click()
 
   await openMenu(page)
-  await menu(page).getByRole('link', { name: 'O ritmo do vídeo' }).click()
+  await menu(page).getByRole('link', { name: 'Bitrate e banda' }).click()
   await expect(menu(page)).toBeHidden()
   await expect(page).toHaveURL('/streaming/pace')
 
@@ -78,9 +78,9 @@ test('opening and closing a block keeps the menu open', async ({ page }) => {
   const block = menu(page).getByRole('button', { name: 'Streaming' })
 
   await block.click()
-  await expect(menu(page).getByRole('link', { name: 'O ritmo do vídeo' })).toHaveCount(0)
+  await expect(menu(page).getByRole('link', { name: 'Bitrate e banda' })).toHaveCount(0)
   await block.click()
-  await expect(menu(page).getByRole('link', { name: 'O ritmo do vídeo' })).toBeVisible()
+  await expect(menu(page).getByRole('link', { name: 'Bitrate e banda' })).toBeVisible()
 })
 
 test('the lesson behind the menu does not scroll or take the focus', async ({ page }) => {

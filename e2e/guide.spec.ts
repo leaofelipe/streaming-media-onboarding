@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-const first = 'Streaming é assistir enquanto o vídeo chega'
-const second = 'O vídeo precisa chegar no ritmo em que é assistido'
+const first = 'Streaming e download: qual é a diferença'
+const second = 'Bitrate e banda: quando o vídeo trava'
 
 for (const { path, title } of [
   { path: '/streaming/basics', title: first },

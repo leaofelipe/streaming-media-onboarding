@@ -5,8 +5,8 @@ test.use({ viewport: { width: 680, height: 680 } })
 test('the menu highlights the lesson without a box and opens another one', async ({ page }) => {
   await page.goto('/streaming/basics')
   const menu = page.getByRole('navigation', { name: 'Blocos e lições' })
-  const current = menu.getByRole('link', { name: 'Assistir enquanto chega' })
-  const other = menu.getByRole('link', { name: 'O ritmo do vídeo' })
+  const current = menu.getByRole('link', { name: 'Streaming e download' })
+  const other = menu.getByRole('link', { name: 'Bitrate e banda' })
 
   await expect(current).toHaveAttribute('aria-current', 'page')
   await expect(current).toHaveCSS('color', 'rgb(228, 231, 234)')
@@ -30,7 +30,7 @@ test('the menu highlights the lesson without a box and opens another one', async
 test('a block closes and opens without leaving the lesson', async ({ page }) => {
   await page.goto('/streaming/pace')
   const block = page.getByRole('button', { name: 'Streaming' })
-  const lesson = page.getByRole('link', { name: 'O ritmo do vídeo' })
+  const lesson = page.getByRole('link', { name: 'Bitrate e banda' })
 
   await block.click()
   await expect(lesson).toHaveCount(0)
@@ -84,7 +84,7 @@ test('the menu scrolls inside and stays in view while the lesson scrolls', async
 
   await page.mouse.move(100, 75)
   await page.mouse.wheel(0, 500)
-  await expect(page.getByRole('link', { name: 'O ritmo do vídeo' })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('link', { name: 'Bitrate e banda' })).toBeInViewport({ ratio: 1 })
   expect(await page.evaluate(() => scrollY)).toBe(1000)
 })
 

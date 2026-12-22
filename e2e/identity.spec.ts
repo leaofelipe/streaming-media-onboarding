@@ -8,7 +8,7 @@ test('the guide shows the lesson title in the approved type and colors', async (
 
   const heading = page.getByRole('heading', {
     level: 1,
-    name: 'Streaming é assistir enquanto o vídeo chega'
+    name: 'Streaming e download: qual é a diferença'
   })
   await expect(heading).toHaveCSS('font-size', '28px')
   await expect(heading).toHaveCSS('font-weight', '600')

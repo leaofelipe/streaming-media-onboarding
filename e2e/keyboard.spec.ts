@@ -32,8 +32,8 @@ test('Tab reaches every control, each with a visible focus', async ({ page }) =>
     { name: 'Streaming Media', sign: 'underline 2px' },
     { name: 'Fechar menu', sign: 'outline 2px' },
     { name: 'Streaming', sign: 'underline 2px' },
-    { name: 'Assistir enquanto chega', sign: 'underline 2px' },
-    { name: 'O ritmo do vídeo', sign: 'underline 2px' },
+    { name: 'Streaming e download', sign: 'underline 2px' },
+    { name: 'Bitrate e banda', sign: 'underline 2px' },
     { name: 'Anterior', sign: 'underline 2px' },
     { name: 'Concluir', sign: 'underline 2px' }
   ])
@@ -79,6 +79,6 @@ test('a mouse click does not show the focus sign', async ({ page }) => {
     await page.getByRole('button', { name }).click()
     expect((await focused(page)).sign).toMatch(/^none/)
   }
-  await page.getByRole('link', { name: 'O ritmo do vídeo' }).click()
+  await page.getByRole('link', { name: 'Bitrate e banda' }).click()
   expect((await focused(page)).sign).toMatch(/^none/)
 })
