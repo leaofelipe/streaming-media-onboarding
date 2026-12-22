@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tela de referência: Streaming e download</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Moldura igual à de navegacao.html: menu, topo e botões. */
+*{box-sizing:border-box}
+body{margin:0;background:#0B0D0E;color:#B8BDC4;font:400 18px/1.6 'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+svg{display:block;flex:none}
+.s6{display:flex;min-height:100vh}
+.sb{width:248px;flex:none;padding:24px;background:#0F1213;position:sticky;top:0;height:100vh;font-size:15px;line-height:1.4;color:#959BA3}
+.top,.bk{display:flex;justify-content:space-between;align-items:center;color:#E4E7EA;font-weight:600}
+.top{margin-bottom:26px}.bk{padding:11px 0;font-size:16px}.bk svg{color:#6B737A}
+.it{display:flex;align-items:center;gap:14px;padding:10px 0}
+.it.on{color:#E4E7EA;font-weight:500}
+.ct{flex:1;min-width:0;padding:24px 32px 28px;display:flex}
+.col{width:100%;max-width:720px;margin:0 auto;display:flex;flex-direction:column}
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:40px;min-height:24px;font-size:15px;line-height:1.4;color:#E4E7EA;font-weight:500}
+.dt{display:flex;align-items:center;padding:2px}
+.dt i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #4A5258}.dt i.c{background:#E4E7EA;box-shadow:none}
+.dt b{width:14px;height:2px;margin:0 1px;background:#3A4147}
+.op{display:none;color:#959BA3}
+.ft{display:flex;justify-content:flex-end;margin-top:auto;padding-top:28px;font-size:15px}
+.go{width:156px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;background:#E4E7EA;color:#0B0D0E}
+
+/* A lição. */
+h1{font-size:28px;line-height:1.25;font-weight:600;color:#E4E7EA;margin:0;max-width:540px}
+p{margin:20px 0 0}
+strong{color:#E4E7EA;font-weight:500}
+dfn{color:#4CCB9F;font-style:normal;font-weight:500}
+.pn{margin:28px 0 8px;padding:24px;border-radius:16px;background:#121517;font-size:15px;line-height:1.4}
+.wy+.wy{margin-top:28px}
+.ln{display:flex;align-items:center;gap:16px}
+.nm{color:#E4E7EA;font-size:16px;font-weight:500}
+.st{margin-top:4px;color:#B8BDC4}
+.bar{overflow:visible;height:16px;margin:14px 0 8px;width:100%}
+.gb{color:#959BA3}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+button{height:44px;padding:0 18px;border:0;border-radius:10px;background:#1A1F22;color:#E4E7EA;font:500 15px/1 'IBM Plex Sans',sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer}
+button:hover{background:#22282C}
+button:focus-visible{outline:0;text-decoration:underline 2px;text-underline-offset:5px}
+.nt{margin-top:14px;color:#959BA3}
+.es{margin:28px 0 0;padding:18px 22px;border-radius:16px;background:#0E1F19}
+.es div{color:#4CCB9F;font-size:15px;line-height:1.4}
+.es p{margin:6px 0 0;color:#E4E7EA;font-weight:500}
+@media (max-width:679.98px){.sb{display:none}.op{display:block}.ct{padding:24px 20px 28px}}
+</style>
+</head>
+<body>
+<div class="s6">
+<aside class="sb"><div class="top"><span>Streaming Media</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#959BA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg></div>
+<div class="bk"><span>Streaming</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></div>
+<div style="padding:6px 0 14px"><div class="it on"><svg width="22" height="22"><circle cx="11" cy="11" r="10" fill="none" stroke="#E4E7EA" stroke-width="1.5"/></svg>Streaming e download</div><div class="it"><svg width="22" height="22"><circle cx="11" cy="11" r="10" fill="none" stroke="#4A5258" stroke-width="1.5"/></svg>Bitrate e banda</div></div></aside>
+<main class="ct"><div class="col">
+<div class="hd"><svg class="op" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg><span>Streaming</span><span class="dt"><i class="c"></i><b></b><i></i></span></div>
+
+<h1>Streaming e download: qual é a diferença</h1>
+<p>Um filme online fica em um servidor. Há duas formas de assistir a ele na sua tela.</p>
+<p>Por <dfn>download</dfn>, o arquivo é copiado para o seu aparelho. Neste exemplo, o filme só toca quando a cópia termina.</p>
+<p>Por <dfn>streaming</dfn>, o filme toca enquanto o resto ainda está chegando.</p>
+<p>Em uma internet de 20&nbsp;Mbps, um filme de 2&nbsp;horas e 4,5&nbsp;GB leva 30&nbsp;minutos para chegar inteiro.</p>
+
+<div class="pn">
+<div class="wy"><div class="ln"><svg id="s0" width="96" height="60" viewBox="0 0 96 60"></svg><div><div class="nm">Download: baixar tudo antes</div><div class="st" id="t0"></div></div></div>
+<svg class="bar" id="b0"></svg><div class="gb" id="g0"></div></div>
+<div class="wy"><div class="ln"><svg id="s1" width="96" height="60" viewBox="0 0 96 60"></svg><div><div class="nm">Streaming: assistir enquanto chega</div><div class="st" id="t1"></div></div></div>
+<svg class="bar" id="b1"></svg><div class="gb" id="g1"></div></div>
+<div class="ctl"><button id="main"></button><button id="again">Recomeçar</button></div>
+<div class="nt">No streaming, cada bloco é uma parte do filme, e a linha clara mostra o ponto que está tocando.</div><div class="nt">Tempo acelerado: cada segundo aqui vale 3&nbsp;minutos.</div>
+</div>
+
+<p><strong>A velocidade é a mesma dos dois lados.</strong> O que muda é a espera. O streaming toca assim que o primeiro bloco chega. O download espera o arquivo inteiro.</p>
+<div class="es"><div>O essencial</div><p>Streaming é assistir enquanto o vídeo chega.</p></div>
+<div class="ft"><span class="go">Próxima <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</div></main></div>
+<script>
+// Estados para conferir: ?estado=parada, andamento, pausada, terminada. ?movimento=reduzido mostra as etapas.
+const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
+const TOTAL=1800,WAIT=5,SPEED=180,STEPS=[0,...Array.from({length:11},(_,k)=>WAIT+(TOTAL-WAIT)*k/10)];
+const reduced=()=>q.get('movimento')==='reduzido'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let phase='parada',t=0,last;
+const preset={andamento:['andamento',850],pausada:['pausada',850],terminada:['terminada',TOTAL]}[q.get('estado')];
+if(preset)[phase,t]=preset;
+const frame='<rect x="1" y="1" width="94" height="58" rx="8" fill="#0B0D0E" stroke="#4A5258" stroke-width="1.5"/>';
+const glass='<g transform="translate(37 19)" fill="none" stroke="#959BA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></g>';
+const play='<path d="M42 21v18l15-9z" fill="#E4E7EA" stroke="#E4E7EA" stroke-width="2" stroke-linejoin="round"/>';
+const pause='<path d="M43 21v18M53 21v18" stroke="#E4E7EA" stroke-width="5" stroke-linecap="round"/>';
+// O filme: um sol que atravessa o céu atrás de um morro.
+const film=s=>{const x=12+(s/TOTAL*3%1)*72;return `<clipPath id="c"><rect x="2" y="2" width="92" height="56" rx="7"/></clipPath><g clip-path="url(#c)"><circle cx="${x}" cy="${34-20*Math.sin((x-12)/72*Math.PI)}" r="6" fill="#4CCB9F"/><path d="M0 60V46Q24 30 48 44T96 40V60z" fill="#25AD80"/></g>`};
+// A barra é o filme inteiro, de 2 horas. O verde é o que chegou: um bloco só no download, um pequeno e dez iguais no streaming.
+// A linha clara é o ponto do filme. Só no streaming o vídeo entra em pedaços, pela direita; no download, a barra enche lisa.
+const FILM=7200,GAP=.8,PIECE=2.4,EVERY=90;
+const rect=(x,w,fill)=>`<rect x="${x}%" width="${w}%" height="16" rx="3" fill="${fill}"/>`;
+// No streaming, o primeiro bloco é só o que chega nos 5 s iniciais, e sai um pouco maior que a escala para ser visto.
+const FIRST=2,LEAD=WAIT/TOTAL;
+const row=n=>n===1?[{x:0,w:100,from:0,to:1}]:[{x:0,w:FIRST,from:0,to:LEAD},...Array.from({length:n},(_,k)=>{const w=(100-FIRST-GAP*n)/n;return {x:FIRST+GAP+k*(w+GAP),w,from:LEAD+(1-LEAD)*k/n,to:LEAD+(1-LEAD)*(k+1)/n}})];
+const bar=(s,n,point)=>{const list=row(n),part=(b,f)=>Math.min(1,Math.max(0,(f-b.from)/(b.to-b.from))),at=f=>{const b=list.find(b=>f<b.to)??list.at(-1);return b.x+b.w*part(b,f)};
+const got=s/TOTAL,front=at(got);let out=list.map(b=>rect(b.x,b.w,'#2A3136')).join('')+list.map(b=>part(b,got)?rect(b.x,b.w*part(b,got),'#25AD80'):'').join('');
+if(n>1&&s>0&&s<TOTAL&&!reduced()){const x=100-PIECE-(s%EVERY)/EVERY*(100-PIECE-front);if(x>front)out+=rect(x,PIECE,'#25AD80')}
+if(point!==undefined){const x=at(point/FILM);out+=`<g fill="#E4E7EA"><rect x="${x}%" y="-4" width="3" height="24" rx="1.5" transform="translate(-1.5 0)" stroke="#121517" stroke-width="1.5" paint-order="stroke"/></g>`}
+return out};
+const min=s=>Math.floor(s/60);
+function draw(){
+const s=reduced()?STEPS.filter(x=>x<=t).at(-1):t,end=phase==='terminada',go=phase!=='parada';
+const watching=go&&s>=WAIT,on=phase==='andamento';
+$('s0').innerHTML=frame+(end?play:go?glass:'');
+$('s1').innerHTML=frame+(watching?film(s)+(on?'':phase==='pausada'?pause:''):go?glass:'');
+const since=m=>m?` há ${m} min`:'';
+$('t0').textContent=!go?'Ainda não começou':end?'Esperou 30 minutos':'Esperando'+since(min(s));
+$('t1').textContent=!go?'Ainda não começou':end?'Esperou 5 segundos':watching?'Assistindo':'Esperando';
+for(const i of [0,1]){$('b'+i).innerHTML=i?bar(s,10,watching?s-WAIT:undefined):bar(s,1,end?0:undefined);$('g'+i).textContent=`Chegaram ${(s/TOTAL*4.5).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})} de 4,5 GB`}
+$('main').textContent={parada:'Iniciar',andamento:'Pausar',pausada:'Continuar',terminada:'Recomeçar'}[phase];
+$('again').style.display=phase==='pausada'?'':'none'}
+function tick(now){if(phase!=='andamento')return;t=Math.min(TOTAL,t+Math.min(100,now-(last??now))/1000*SPEED);last=now;if(t===TOTAL)phase='terminada';draw();requestAnimationFrame(tick)}
+function run(){phase='andamento';last=undefined;requestAnimationFrame(tick)}
+$('main').onclick=()=>{if(phase==='andamento')phase='pausada';else{if(phase==='terminada')t=0;run()}draw()};
+$('again').onclick=()=>{t=0;run();draw();$('main').focus()};
+draw();if(phase==='andamento'&&q.has('andar'))run();
+</script>
+</body>
+</html>
