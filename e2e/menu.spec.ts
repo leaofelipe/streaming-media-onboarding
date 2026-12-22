@@ -58,9 +58,13 @@ test('the menu closes and opens again, and the focus follows', async ({ page }) 
   await expect(menu).toBeVisible()
   await expect(close).toBeFocused()
 
-  await close.click()
   await page.reload()
   await expect(menu).toBeVisible()
+
+  await close.click()
+  await page.reload()
+  await expect(open).toBeVisible()
+  await expect(menu).toHaveCount(0)
 })
 
 test('the menu can be opened on an unknown address', async ({ page }) => {
