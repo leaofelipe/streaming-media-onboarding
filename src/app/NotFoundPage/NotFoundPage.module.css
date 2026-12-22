@@ -1,0 +1,8 @@
+.notice {
+  margin: 28px 0;
+}
+
+.link {
+  color: var(--color-heading);
+  text-underline-offset: 5px;
+}

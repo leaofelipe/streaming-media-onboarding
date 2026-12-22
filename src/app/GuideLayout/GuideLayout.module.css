@@ -1,0 +1,27 @@
+.layout {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.column h1 {
+  max-width: 540px;
+}
+
+.buttons {
+  margin-top: auto;
+  padding-top: 28px;
+}

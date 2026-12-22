@@ -10,4 +10,10 @@
   --color-video: #25ad80;
   --color-done: var(--color-video);
   --color-term: #4ccb9f;
+
+  --color-button: #1a1f22;
+  --color-button-hover: #22282c;
+  --color-button-primary: #e4e7ea;
+  --color-button-primary-hover: #ffffff;
+  --color-button-primary-text: #0b0d0e;
 }

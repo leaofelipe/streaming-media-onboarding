@@ -3,10 +3,13 @@ import { drawnFonts } from './drawn-fonts'
 
 const pages = ['/', '/sample']
 
-test('the guide shows its name in the approved type and colors', async ({ page }) => {
+test('the guide shows the lesson title in the approved type and colors', async ({ page }) => {
   await page.goto('/')
 
-  const heading = page.getByRole('heading', { level: 1, name: 'Streaming Media' })
+  const heading = page.getByRole('heading', {
+    level: 1,
+    name: 'Streaming é assistir enquanto o vídeo chega'
+  })
   await expect(heading).toHaveCSS('font-size', '28px')
   await expect(heading).toHaveCSS('font-weight', '600')
   await expect(heading).toHaveCSS('color', 'rgb(228, 231, 234)')
