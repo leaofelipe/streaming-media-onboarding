@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, sep } from 'node:path'
+import { parseSync } from 'vite'
 
 const home = 'src/styles/'
 
@@ -12,25 +13,25 @@ const name = `(?<![\\w-])(?:${names})(?![\\w(-])`
 
 const inCss = new RegExp(`${hex}|${functions}|${name}`, 'gi')
 
-const inCode = [
-  // Links and SVG references, such as href="#topo" and url(#fade), are not colors.
-  new RegExp(`(?<!(?:href|to)=\\{?["'\`]|url\\(["']?|[\\w.&])${hex}`, 'gi'),
-  /(?<![\w-])(?:rgba?|hsla?|hwb|oklab|oklch)\(|(?<=["'`])(?:lab|lch|color)\(/gi,
-  // A name is a color when it is the whole string, or part of the value of a style property.
-  new RegExp(`(?<=(["'\`]))(?:${names})(?=\\1)`, 'gi'),
-  new RegExp(
-    `(?<=\\b(?:background|border|outline|boxShadow|textShadow|filter|textDecoration)\\w*\\s*[:=]\\s*\\{?["'\`][^"'\`\\n]*)${name}`,
-    'gi'
-  )
-]
+const inString = new RegExp(`(?<![\\w&]|url\\(["']?)${hex}|${functions}`, 'gi')
+const nameList = new RegExp(`^\\s*(?:${names})(?:\\s*[;,]\\s*(?:${names}))*\\s*;?\\s*$`, 'i')
+const nameInValue = new RegExp(name, 'gi')
+
+// Properties whose value mixes a color with other words, such as "1px solid red".
+const styleProperty = /^(background|border|outline|boxShadow|textShadow|filter|textDecoration)/
+
+// Strings that point at something: links, element ids and selectors.
+const reference =
+  /^(href|xlinkHref|to|id|querySelector|querySelectorAll|closest|matches|getElementById)$/
+
+type Node = { type: string; start: number; [key: string]: unknown }
 
 // Keeps the length and the line breaks, so positions still point at the original source.
 const blank = (text: string) => text.replace(/[^\n]/g, ' ')
 
 function colorsInCss(source: string) {
   const values = source
-    .replace(/\/\*[\s\S]*?\*\//g, blank)
-    .replace(/"[^"\n]*"|'[^'\n]*'|url\([^)]*\)/g, blank)
+    .replace(/\/\*[\s\S]*?\*\/|"[^"\n]*"|'[^'\n]*'|url\([^)]*\)/g, blank)
     .matchAll(/(?<=[\w-]\s*:)[^;{}]+(?=[;}])/g)
 
   return [...values].flatMap(value =>
@@ -41,18 +42,57 @@ function colorsInCss(source: string) {
   )
 }
 
-function colorsInCode(source: string) {
-  const code = source.replace(/\/\*[\s\S]*?\*\/|(?<=^|\s)\/\/.*/gm, blank)
+const isNode = (value: unknown): value is Node =>
+  typeof value === 'object' && value !== null && 'type' in value
 
-  return inCode.flatMap(pattern =>
-    [...code.matchAll(pattern)].map(color => ({ text: color[0], index: color.index }))
-  )
+// The name of the attribute, property, variable or function that a node gives its strings to.
+function ownerName(node: Node): string | undefined {
+  const target = { JSXAttribute: 'name', Property: 'key', VariableDeclarator: 'id' }[node.type]
+  const owner = node.type === 'CallExpression' ? node.callee : target && node[target]
+  if (!isNode(owner)) return undefined
+
+  const named = owner.type === 'MemberExpression' ? owner.property : owner
+  return isNode(named) ? String(named.name ?? named.value ?? '') : undefined
+}
+
+function colorsInText(text: string, owner: string) {
+  if (reference.test(owner)) return []
+  if (nameList.test(text)) return [text.trim()]
+
+  const patterns = styleProperty.test(owner) ? [inString, nameInValue] : [inString]
+  return patterns.flatMap(pattern => text.match(pattern) ?? [])
+}
+
+function colorsInCode(path: string, source: string) {
+  const { program, errors } = parseSync(path, source)
+  if (errors.length > 0) throw new Error(`${path} could not be parsed: ${errors[0]?.message}`)
+
+  const colors: { text: string; index: number }[] = []
+
+  function visit(node: Node, owner: string) {
+    const text =
+      node.type === 'Literal'
+        ? node.value
+        : node.type === 'TemplateElement'
+          ? (node.value as { raw: string }).raw
+          : undefined
+
+    if (typeof text === 'string') {
+      colors.push(...colorsInText(text, owner).map(color => ({ text: color, index: node.start })))
+    }
+
+    const nextOwner = ownerName(node) ?? owner
+    for (const child of Object.values(node).flat()) if (isNode(child)) visit(child, nextOwner)
+  }
+
+  visit(program as unknown as Node, '')
+  return colors
 }
 
 export function findColors(path: string, source: string): string[] {
   if (path.startsWith(home)) return []
 
-  const colors = path.endsWith('.css') ? colorsInCss(source) : colorsInCode(source)
+  const colors = path.endsWith('.css') ? colorsInCss(source) : colorsInCode(path, source)
 
   return colors.map(({ text, index }) => {
     const line = source.slice(0, index).split('\n').length

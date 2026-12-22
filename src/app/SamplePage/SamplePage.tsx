@@ -3,10 +3,10 @@ import { Panel } from '../../ui/Panel/Panel'
 import styles from './SamplePage.module.css'
 
 const icons = [
-  { name: 'Fechar menu', Icon: PanelLeftClose },
-  { name: 'Abrir menu', Icon: PanelLeftOpen },
-  { name: 'Seta para baixo', Icon: ChevronDown },
-  { name: 'Seta para cima', Icon: ChevronUp }
+  { name: 'Fechar menu', Icon: PanelLeftClose, size: 20 },
+  { name: 'Abrir menu', Icon: PanelLeftOpen, size: 20 },
+  { name: 'Seta para baixo', Icon: ChevronDown, size: 16 },
+  { name: 'Seta para cima', Icon: ChevronUp, size: 16 }
 ]
 
 const colors = [
@@ -21,15 +21,15 @@ const colors = [
 
 export function SamplePage() {
   return (
-    <main>
+    <main className={styles.page}>
       <h1>Amostra</h1>
 
       <div className={styles.panel}>
         <Panel>
           <ul className={styles.icons}>
-            {icons.map(({ name, Icon }) => (
+            {icons.map(({ name, Icon, size }) => (
               <li key={name}>
-                <Icon size={20} />
+                <Icon size={size} />
                 {name}
               </li>
             ))}
@@ -55,8 +55,10 @@ export function SamplePage() {
                 />
               ))}
             </span>
-            <span>{use}</span>
-            <span className={styles.variables}>{variables.join(' e ')}</span>
+            <span>
+              <span>{use}</span>
+              <span className={styles.variables}>{variables.join(' e ')}</span>
+            </span>
           </li>
         ))}
       </ul>

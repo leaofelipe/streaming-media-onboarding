@@ -21,6 +21,7 @@ test('the title and the panel look like the reference', async ({ page }) => {
 
   const panel = page.locator('div', { has: page.getByText('Fechar menu') }).last()
   await expect(panel).toHaveCSS('background-color', 'rgb(18, 21, 23)')
+  await expect(panel).toHaveCSS('width', '368px')
   await expect(panel).toHaveCSS('border-radius', '16px')
   await expect(panel).toHaveCSS('border-style', 'none')
   await expect(panel).toHaveCSS('box-shadow', 'none')
@@ -79,11 +80,19 @@ for (const { use, swatches } of colors) {
   })
 }
 
-for (const name of ['Fechar menu', 'Abrir menu', 'Seta para baixo', 'Seta para cima']) {
+for (const { name, size } of [
+  { name: 'Fechar menu', size: '20' },
+  { name: 'Abrir menu', size: '20' },
+  { name: 'Seta para baixo', size: '16' },
+  { name: 'Seta para cima', size: '16' }
+]) {
   test(`the sample page shows the icon "${name}"`, async ({ page }) => {
     await page.goto('/amostra')
 
-    await expect(page.getByRole('listitem').filter({ hasText: name }).locator('svg')).toBeVisible()
+    const icon = page.getByRole('listitem').filter({ hasText: name }).locator('svg')
+    await expect(icon).toBeVisible()
+    await expect(icon).toHaveAttribute('height', size)
+    await expect(icon).toHaveCSS('color', 'rgb(149, 155, 163)')
   })
 }
 

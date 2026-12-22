@@ -20,7 +20,11 @@ const forbidden = [
   { path: tsx, source: '<rect fill="#25AD80" />' },
   { path: tsx, source: '<rect stroke="red" />' },
   { path: tsx, source: "<p style={{ color: 'rgb(0 0 0)' }} />" },
-  { path: tsx, source: "<p style={{ border: '1px solid red' }} />" }
+  { path: tsx, source: "<p style={{ border: '1px solid red' }} />" },
+  { path: tsx, source: "<p style={{ border: on ? '1px solid red' : 'none' }} />" },
+  { path: tsx, source: '<g><input accept="video/*" /><rect fill="#25AD80" />{/* x */}</g>' },
+  { path: tsx, source: "const a = 'x // y'; const b = '#fff'" },
+  { path: tsx, source: '<animate values="red;blue" />' }
 ]
 
 const allowed = [
@@ -36,6 +40,9 @@ const allowed = [
   { path: tsx, source: '<a href="#topo">Topo</a>' },
   { path: tsx, source: '<a href="#faca">Faca</a>' },
   { path: tsx, source: '<p>A palavra red num texto</p>' },
+  { path: tsx, source: '<p>Lição #123</p>' },
+  { path: tsx, source: "document.querySelector('#fade')" },
+  { path: tsx, source: "const a = 1 // was '#fff'" },
   { path: tsx, source: '<p title="A palavra red num texto" />' },
   { path: 'src/styles/colors.css', source: ':root { --color-page: #0b0d0e; }' }
 ]

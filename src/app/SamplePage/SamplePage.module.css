@@ -1,3 +1,8 @@
+/* The width of the lesson in the reference, where the menu takes the rest of the window. */
+.page {
+  max-width: 432px;
+}
+
 .panel {
   margin: 28px 0;
 }
@@ -20,6 +25,11 @@
   gap: 14px;
 }
 
+.icons svg {
+  width: 20px;
+  color: var(--color-text-secondary);
+}
+
 .secondary {
   color: var(--color-text-secondary);
 }
@@ -31,7 +41,7 @@
 
 .colors li {
   display: grid;
-  grid-template-columns: 112px 1fr 1fr;
+  grid-template-columns: 112px 1fr;
   align-items: center;
   gap: 14px;
 }
@@ -57,6 +67,7 @@
 }
 
 .variables {
+  display: block;
   color: var(--color-text-secondary);
   font-size: 15px;
 }
