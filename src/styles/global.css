@@ -38,3 +38,26 @@ dfn {
   font-style: normal;
   font-weight: 500;
 }
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The focus of links and buttons is an underline, as in the reference. */
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+}
+
+/* An icon has no text to underline. */
+[data-icon-button]:focus-visible {
+  outline: 2px solid var(--color-heading);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
